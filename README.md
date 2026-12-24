@@ -2,6 +2,9 @@
 
 一个可直接打开、离线运行的 3D 数字园林。你操控一位提团扇的小主顾，在湖光、亭台、荷塘与花林之间自由行走；寻访七处园林胜景、收集印记，也可以换一种光线，拍下一张带题签的园林相片。
 
+> **在线游玩**：[greatmxl.github.io/yuanmingyuan-3d](https://greatmxl.github.io/yuanmingyuan-3d/)  
+> **GitHub 仓库**：[GreatMxl/yuanmingyuan-3d](https://github.com/GreatMxl/yuanmingyuan-3d)
+
 > **关于“复原”的说明**  
 > 圆明园盛期并无完整可靠的图像可据。本作以《圆明园四十景》及相关历史记载为灵感，把多处景点凝练在同一座可漫游的园林中。建筑形制、位置关系、花木水系均为**艺术化数字场景，并非考古测绘或精确原位复原**。请把它当作一场可以行走的园林想象，而不是历史复原的学术结论。
 
@@ -23,6 +26,7 @@
 
 ## 立即开始
 
+- **在线版**：打开 [greatmxl.github.io/yuanmingyuan-3d](https://greatmxl.github.io/yuanmingyuan-3d/) 直接游玩（GitHub Pages，支持桌面与手机）。
 - **最简单**：双击 [index.html](index.html)。无需联网、无需安装。
 - **Windows 推荐**：双击 [开始漫游.cmd](开始漫游.cmd)，会优先用 Edge / Chrome 打开。
 - 浏览器：推荐新版 Microsoft Edge 或 Google Chrome（需要 WebGL 2）。本作已分别在 `http://` 与本地 `file://` 下测试可运行；three.js 已随作品放在本地，不依赖任何 CDN。
