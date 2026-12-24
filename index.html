@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#10261f">
+  <meta name="description" content="圆明园 · 九州漫游：可操控人物、自由探索的 3D 数字园林。依据历史文献与园林意象创作的艺术化复原。">
+  <title>圆明园 · 九州漫游 | 3D 数字园林</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="gl" aria-label="圆明园三维园林场景"></canvas>
+    <div class="scene-grade" aria-hidden="true"></div>
+    <div class="scene-grain" aria-hidden="true"></div>
+
+    <!-- ========== 开场：园林封面 ========== -->
+    <section id="startScreen" class="start-screen" aria-label="圆明园 · 九州漫游 封面">
+      <div class="start-top">
+        <div class="start-brand">
+          <span class="mini-seal">圆</span>
+          <span>圆明园数字园林计划</span>
+          <i></i>
+          <span class="tiny-caps">DIGITAL GARDEN · VOL. I</span>
+        </div>
+        <div class="start-coord">盛期意象 · 艺术重绘</div>
+      </div>
+
+      <div class="hero">
+        <div class="hero-eyebrow"><span class="rule"></span>一梦入九州 · 可游可居的三维园林</div>
+        <div class="hero-title-row">
+          <h1 aria-label="圆明园"><span>圆</span><span>明</span><span>园</span></h1>
+          <div class="hero-seal" aria-hidden="true"><span>万园</span><span>之园</span></div>
+        </div>
+        <div class="hero-subtitle">移步换景，重游万园之园</div>
+        <p class="hero-copy">循着湖光、荷风与花影，走进盛期园林的想象。七处经典景致，一园山水章法——这一次，由你亲自漫步其间。</p>
+        <div class="hero-chips" aria-hidden="true">
+          <span><b>七</b> 处园林胜景</span><span><b>一</b> 位可操控人物</span><span><b>三</b> 时光影流转</span>
+        </div>
+        <div class="hero-actions">
+          <button id="enterBtn" class="btn btn-primary" type="button">
+            <span>启程漫游</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button id="soundStart" class="btn btn-ghost" type="button">
+            <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span>听 · 园林清音</span>
+          </button>
+        </div>
+        <p class="start-disclaimer">依据历史文献与园林意象创作的艺术化数字场景，非原位考古复原。建议佩戴耳机，于宽屏中游览。</p>
+      </div>
+
+      <div class="start-side" aria-hidden="true">
+        <div class="side-poem">九州清晏<br>一池明月照古今</div>
+        <span class="side-rule"></span>
+        <div class="side-guide">
+          <span class="guide-mark">游</span>
+          <div><b>W A S D</b> 行走 · 鼠标拖动环视<br><b>滚轮</b> 远近 · <b>Shift</b> 疾行 · <b>Space</b> 跃起</div>
+        </div>
+      </div>
+
+      <div class="start-foot" aria-hidden="true">
+        <span>YANGMINGYUAN · A JOURNEY THROUGH THE GARDEN</span>
+        <span>壹 · 入园</span>
+      </div>
+    </section>
+
+    <!-- ========== 叠山理水时的载入画面 ========== -->
+    <section id="loading" class="loading-screen" aria-live="polite">
+      <div class="loading-inner">
+        <div class="loading-mark"><span>圆</span></div>
+        <div class="loading-caption">叠山理水 · 点景成园</div>
+        <div class="loading-track"><i></i></div>
+        <div class="loading-step" id="loadingStep">正在铺开九州山水…</div>
+      </div>
+    </section>
+
+    <!-- ========== 园中界面 ========== -->
+    <div id="hud" class="hud" aria-hidden="true">
+      <div class="hud-shade hud-shade-top"></div>
+      <div class="hud-shade hud-shade-bottom"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-seal">圆</span>
+          <div class="brand-text">
+            <div class="brand-title">圆明园 <em>·</em> 九州漫游</div>
+            <div class="brand-sub">盛期意象 / 艺术化数字复原</div>
+          </div>
+        </div>
+
+        <div class="time-switch" role="group" aria-label="光影时段">
+          <span class="time-label">光影</span>
+          <button type="button" data-phase="0" class="active"><i class="dot dawn"></i>晨光</button>
+          <button type="button" data-phase="1"><i class="dot noon"></i>韶光</button>
+          <button type="button" data-phase="2"><i class="dot dusk"></i>夕照</button>
+        </div>
+
+        <div class="top-actions">
+          <button id="audioBtn" class="top-btn" type="button" title="园林清音" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5-2.2a7 7 0 0 1 0 10.4M19.2 4a11 11 0 0 1 0 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>清音</span>
+          </button>
+          <button id="mapBtn" class="top-btn" type="button" title="打开九州舆图 (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 6.5 5.5-2.2 6 2.2 5.5-2.2v13.2l-5.5 2.2-6-2.2-5.5 2.2V6.5ZM9 4.3v13.2m6-11v13.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>舆图</span>
+          </button>
+          <button id="photoBtn" class="top-btn" type="button" title="摄影模式 (P)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3l1.3-2h7.4l1.3 2h3a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-16A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>摄影</span>
+          </button>
+          <button id="helpBtn" class="top-btn" type="button" title="游园指南 (H)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.7 2.2c-.9.5-1.3 1-1.3 2M12 16.9v.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span>指南</span>
+          </button>
+        </div>
+      </header>
+
+      <aside class="stamp-panel" aria-label="寻访印记">
+        <div class="panel-heading">
+          <div>
+            <div class="panel-kicker">GARDEN SEALS</div>
+            <h2>寻访印记</h2>
+          </div>
+          <div class="stamp-count"><b id="stampCount">0</b><span>/ 7</span></div>
+        </div>
+        <div class="stamp-track"><i id="stampProgress"></i></div>
+        <ol id="stampList" class="stamp-list"></ol>
+        <p class="stamp-note">循景而行，靠近景点即可拾得一枚印记</p>
+      </aside>
+
+      <div class="minimap-wrap">
+        <div class="minimap-head">
+          <div><span class="panel-kicker">THE GARDEN MAP</span><span class="minimap-title">九州舆图</span></div>
+          <button id="mapMiniBtn" type="button" title="展开舆图">展开 <span>↗</span></button>
+        </div>
+        <div class="minimap-frame"><canvas id="minimap" width="512" height="512"></canvas><span class="north">北</span></div>
+        <div class="minimap-legend"><span><i class="lg-you"></i>你的位置</span><span><i class="lg-poi"></i>园林胜景</span><span><i class="lg-water"></i>水面</span></div>
+      </div>
+
+      <div id="locCard" class="location-card">
+        <div class="loc-top"><span id="locCat">宫廷正殿</span><span id="locNo">壹 / 柒</span></div>
+        <div class="loc-name-row"><h2 id="locName">正大光明</h2><span class="loc-en" id="locEn">THE FRONT COURT</span></div>
+        <div class="loc-rule"></div>
+        <p id="locPoem" class="loc-poem">洞达心田，正大光明。</p>
+        <div class="loc-foot"><span id="locHint">沿中轴北行，白石长桥通往湖心</span><span class="loc-dist" id="locDist">近在眼前</span></div>
+      </div>
+
+      <button id="interactHint" class="interact-hint" type="button" hidden>
+        <span class="keycap">E</span><span>细赏</span><b id="interactName">正大光明</b>
+      </button>
+
+      <div class="controls-hint" aria-hidden="true">
+        <span class="ch-item"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>行走</span>
+        <i></i>
+        <span class="ch-item"><span class="keys"><kbd>Shift</kbd></span>疾行</span>
+        <i></i>
+        <span class="ch-item"><span class="keys"><kbd>Space</kbd></span>跃起</span>
+        <i></i>
+        <span class="ch-item"><span class="mouse-ico"></span>拖动环视 · 滚轮远近</span>
+      </div>
+
+      <div id="touchControls" class="touch-controls">
+        <div id="joystick" class="joystick"><div id="joyKnob" class="joy-knob"></div></div>
+        <div class="touch-btns"><button id="touchJump" type="button">跃</button><button id="touchInteract" type="button">赏</button><button id="touchPhoto" type="button">拍</button></div>
+      </div>
+    </div>
+
+    <!-- 详情抽屉 -->
+    <div id="infoOverlay" class="overlay drawer-overlay" aria-hidden="true">
+      <div class="overlay-scrim" data-close="info"></div>
+      <aside class="info-drawer" role="dialog" aria-modal="true" aria-labelledby="infoName">
+        <button class="close-btn" type="button" data-close="info" aria-label="关闭">×</button>
+        <div class="drawer-ornament" aria-hidden="true"><span>圆明园四十景</span><i></i><span>艺术重绘</span></div>
+        <div class="info-no" id="infoNo">壹 / 柒</div>
+        <div class="info-cat" id="infoCat">宫廷正殿</div>
+        <h2 id="infoName">正大光明</h2>
+        <div class="info-en" id="infoEn">THE FRONT COURT</div>
+        <div class="info-poem" id="infoPoem">洞达心田，正大光明。</div>
+        <div class="info-rule"></div>
+        <p class="info-body" id="infoBody"></p>
+        <div class="info-tip"><span>游园小笺</span><p id="infoTip"></p></div>
+        <div class="info-actions">
+          <button id="infoTravelBtn" class="btn btn-primary btn-small" type="button">移步至此 <span>→</span></button>
+          <button class="btn btn-ghost-dark btn-small" type="button" data-close="info">继续漫游</button>
+        </div>
+        <div class="drawer-mark" aria-hidden="true">游</div>
+      </aside>
+    </div>
+
+    <!-- 大舆图 -->
+    <div id="mapOverlay" class="overlay map-overlay" aria-hidden="true">
+      <div class="overlay-scrim" data-close="map"></div>
+      <section class="map-card" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+        <button class="close-btn close-dark" type="button" data-close="map" aria-label="关闭舆图">×</button>
+        <div class="map-left">
+          <div class="map-kicker">THE GARDEN AT A GLANCE</div>
+          <h2 id="mapTitle">九州舆图</h2>
+          <div class="map-canvas-wrap"><canvas id="bigMap" width="1024" height="1024"></canvas><span class="north north-dark">北</span></div>
+          <p class="map-note">一园山水，七处胜景。舆图为艺术化布局示意，非实际测绘。点击图上印记或右侧景点即可移步。</p>
+        </div>
+        <div class="map-side">
+          <div class="map-side-head"><span>移步换景</span><span id="mapProgress">已寻访 0 / 7</span></div>
+          <div id="travelList" class="travel-list"></div>
+          <div class="map-side-foot"><span>圆明园 · 九州漫游</span><span>盛期意象</span></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 指南 -->
+    <div id="helpOverlay" class="overlay help-overlay" aria-hidden="true">
+      <div class="overlay-scrim" data-close="help"></div>
+      <section class="help-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+        <button class="close-btn close-dark" type="button" data-close="help" aria-label="关闭指南">×</button>
+        <div class="help-kicker">A VISITOR'S NOTES</div>
+        <h2 id="helpTitle">游园指南</h2>
+        <div class="help-grid">
+          <div class="help-col">
+            <h3>行走与环顾</h3>
+            <dl class="key-list">
+              <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>循着镜头方向行走</dd></div>
+              <div><dt><kbd>Shift</kbd></dt><dd>按住疾行</dd></div>
+              <div><dt><kbd>Space</kbd></dt><dd>轻身跃起</dd></div>
+              <div><dt><span class="mouse-ico"></span></dt><dd>按住拖动环顾四周</dd></div>
+              <div><dt>滚轮</dt><dd>拉近 / 推远镜头</dd></div>
+              <div><dt><kbd>E</kbd></dt><dd>在景点旁细赏，阅其来历</dd></div>
+              <div><dt><kbd>R</kbd></dt><dd>回到入园处（正大光明）</dd></div>
+            </dl>
+          </div>
+          <div class="help-col">
+            <h3>游园意趣</h3>
+            <ul class="help-tips">
+              <li><b>寻访印记</b><span>走近七处景点即可自动集章，右上角可查看进度。</span></li>
+              <li><b>移步换景</b><span>按 <kbd>M</kbd> 打开九州舆图，选择景点可直接前往。</span></li>
+              <li><b>光影流转</b><span>顶部可选择晨光、韶光与夕照，水面与天际会随之变换。</span></li>
+              <li><b>摄影留念</b><span>按 <kbd>P</kbd> 隐去界面，拖动取景，按快门保存一张带题签的园林相片。</span></li>
+              <li><b>园林清音</b><span>右上角可开关风、水、鸟与古琴的环境声。</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="help-note"><span>关于这幅复原</span><p>圆明园盛期面貌并无完整图像可据。本作以《圆明园四十景》及相关历史记载为灵感，将多处景点凝练于一座可漫游的园林中。建筑形制、位置关系与花木水系均为艺术化再创作，并非考古测绘或精确原位复原。</p></div>
+        <button class="btn btn-primary btn-small" type="button" data-close="help">知道了，继续游园</button>
+      </section>
+    </div>
+
+    <!-- 摄影界面 -->
+    <div id="photoHud" class="photo-hud" aria-hidden="true">
+      <div class="photo-top">
+        <span class="photo-badge">摄影模式</span>
+        <span>拖动取景 · 滚轮远近 · W A S D 微调</span>
+        <button id="photoExit" type="button">退出摄影 <kbd>P</kbd></button>
+      </div>
+      <div class="photo-bottom">
+        <div class="photo-caption"><span id="photoLoc">九州清晏</span><small>圆明园 · 九州漫游　艺术化数字复原</small></div>
+        <button id="shootBtn" type="button" class="shutter" aria-label="拍摄并保存相片"><span></span></button>
+        <div class="photo-coach">轻触快门，将此刻园林收入相册</div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="flash" class="flash" aria-hidden="true"></div>
+    <div id="fatal" class="fatal" hidden></div>
+  </main>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/architecture.js"></script>
+  <script src="js/character.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
